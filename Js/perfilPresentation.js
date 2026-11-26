@@ -13,7 +13,6 @@ const listaSeguidos = document.getElementById("listaSeguidos");
 
 const formEditarPerfil = document.getElementById("formEditarPerfil");
 const modalEditarPerfil = document.getElementById("modalEditarPerfil");
-const btnGuardarPerfil = document.getElementById("btnGuardarPerfil");
 const inputAvatar = document.getElementById("inputAvatar");
 const inputNombre = document.getElementById("inputNombre");
 const inputUsuario = document.getElementById("inputUsuario");
@@ -112,7 +111,7 @@ modalEditarPerfil.addEventListener("show.bs.modal", () => {
 
 formEditarPerfil.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!perfil || btnGuardarPerfil.disabled) return;
+    if (!perfil) return;
 
     const name = inputNombre.value.trim();
     const userName = inputUsuario.value.trim().replace(/^@/, "");
@@ -129,14 +128,11 @@ formEditarPerfil.addEventListener("submit", (event) => {
         return;
     }
 
-    btnGuardarPerfil.disabled = true;
     updateProfile({ name, userName, password, file }, (usuario) => {
         renderPerfil(usuario);
         cargarPublicaciones();
         bootstrap.Modal.getInstance(modalEditarPerfil)?.hide();
         aviso.mostrar("Perfil actualizado correctamente.");
-    }).finally(() => {
-        btnGuardarPerfil.disabled = false;
     });
 });
 

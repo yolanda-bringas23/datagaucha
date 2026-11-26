@@ -21,7 +21,7 @@ function updateProfile(request, callback) {
         formData.append("file", request.file);
     }
 
-    return pedido("user/profile", "PUT", formData, (payload) => {
+    pedido("user/profile", "PUT", formData, (payload) => {
         saveCurrentUser(payload);
         callback(new User(payload));
     });
