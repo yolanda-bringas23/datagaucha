@@ -14,25 +14,57 @@ if (currentUser?.userName && headerName) {
 const postsContainer = document.getElementById("listaPublicaciones");
 const createForm = document.getElementById("formCrearPost");
 const searchForm = document.querySelector(".search-form");
+const searchTitle = document.getElementById("searchTitle");
 
 let reactionInProgress = false;
 let creatingPost = false;
+let currentSearch = "";
+
+function buildSearchTitle(total, query, done) {
+    const suffix = done ? "" : "+";
+    if (!query) return `${total} publicación${total === 1 ? "" : "es"}${suffix}`;
+    return `${total} resultado${total === 1 ? "" : "s"} para "${User.escape(query)}"${suffix}`;
+}
+
+function buildEmptyMessage() {
+    return currentSearch
+        ? `No encontramos publicaciones con "${User.escape(currentSearch)}".`
+        : "No hay publicaciones todavía.";
+}
 
 const list = new PaginatedList({
     container: postsContainer,
     scrollZone: document.getElementById("section"),
     loadPage: (page, cb) => loadPostsPage(page, cb),
     buildRow: (post) => post.getPostHtml(),
-    emptyMessage: "No hay publicaciones todavía."
+    emptyMessage: buildEmptyMessage(),
+    onLoad: (total, done) => {
+        if (!searchTitle) return;
+        if (!currentSearch) {
+            searchTitle.hidden = true;
+            searchTitle.innerText = "";
+            return;
+        }
+        searchTitle.innerText = buildSearchTitle(total, currentSearch, done);
+        searchTitle.hidden = false;
+    }
 });
 
 list.reset();
 
 searchForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-    const q = (searchForm.search?.value ?? "").trim();
-    if (q === "") return;
-    window.location.href = `html/search.html?search=${encodeURIComponent(q)}`;
+    currentSearch = (searchForm.elements["search"]?.value ?? "").trim();
+    list.emptyMessage = buildEmptyMessage();
+    list.reset();
+});
+
+searchForm?.addEventListener("reset", () => {
+    setTimeout(() => {
+        currentSearch = "";
+        list.emptyMessage = buildEmptyMessage();
+        list.reset();
+    }, 0);
 });
 
 postsContainer.addEventListener("click", (event) => {
@@ -118,7 +150,7 @@ function loadPostsPage(page, callback) {
         pageSize: PAGE_SIZE,
         orderBy: "createdAt",
         orderDirection: "desc",
-        search: ""
+        search: currentSearch
     }, callback);
 }
 
@@ -241,12 +273,10 @@ function handleBan(btn) {
         }).then((result) => {
             if (!result.isConfirmed) return;
 
-            const currentDate = new Date().toISOString();
-
             createBan({
                 userId: target.id,
                 reason: result.value.trim(),
-                bannedAt: currentDate,
+                bannedAt: new Date().toISOString(),
                 expiresAt: null
             }, () => {
                 show("Ban", `@${userName} fue baneado exitosamente`, "success");
