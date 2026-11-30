@@ -19,7 +19,6 @@ const inputUsuario = document.getElementById("inputUsuario");
 const inputPassword = document.getElementById("inputPassword");
 
 const PESO_MAXIMO_AVATAR = 1.5 * 1024 * 1024;
-const aviso = new Toast("avisoPerfil");
 const parametros = new URLSearchParams(window.location.search);
 const usuarioPedido = parametros.get("usuario");
 
@@ -29,9 +28,9 @@ let seguidos = [];
 
 function renderPerfil(usuario) {
     perfil = usuario;
-    perfilAvatar.src = usuario.avatar || "../img/avatar.jpg";
+    perfilAvatar.src = User.getFullImageUrl(usuario.avatar) || "../img/avatar.jpg";
     perfilAvatar.alt = `Foto de perfil de ${usuario.fullName}`;
-    perfilInfo.innerHTML = usuario.getProfilePresentation();
+    perfilInfo.innerHTML = usuario.getProfileHtml();
     btnEditarPerfil.hidden = false;
 }
 
@@ -40,7 +39,7 @@ function cargarPublicaciones() {
         const publicaciones = posts.filter(post => post.userName === perfil.userName);
 
         perfilPublicaciones.innerHTML = publicaciones.length
-            ? publicaciones.map(post => post.getPostPresentation()).join("").replaceAll('href="html/', 'href="')
+            ? publicaciones.map(post => post.getPostHtml()).join("").replaceAll('href="html/', 'href="')
             : '<p class="profile-empty">No hay publicaciones tuyas en el inicio reciente.</p>';
     });
 }
@@ -52,7 +51,7 @@ function renderSeguidores() {
     listaSeguidores.innerHTML = seguidores.length
         ? seguidores.map(usuario => {
             const loSigo = seguidos.some(seguido => seguido.id === usuario.id);
-            return usuario.getProfileRowPresentation({
+            return usuario.getProfileRowHtml({
                 label: loSigo ? "Siguiendo" : "Seguir",
                 type: "toggle",
                 isFollowing: loSigo
@@ -61,7 +60,7 @@ function renderSeguidores() {
         : '<p class="profile-empty">Todavía no tenés seguidores.</p>';
 
     listaSeguidos.innerHTML = seguidos.length
-        ? seguidos.map(usuario => usuario.getProfileRowPresentation({
+        ? seguidos.map(usuario => usuario.getProfileRowHtml({
             label: "Dejar de seguir",
             type: "toggle",
             isFollowing: true
@@ -98,7 +97,7 @@ document.addEventListener("click", (event) => {
         }
 
         renderSeguidores();
-        aviso.mostrar(resultado.isFollowing ? "Ahora seguís a este usuario." : "Dejaste de seguir a este usuario.");
+        show("Perfil", resultado.isFollowing ? "Ahora seguís a este usuario." : "Dejaste de seguir a este usuario.", "success");
     });
 });
 
@@ -119,12 +118,12 @@ formEditarPerfil.addEventListener("submit", (event) => {
     const file = inputAvatar.files[0];
 
     if (!name || !userName) {
-        aviso.mostrar("Completá el nombre y el nombre de usuario.", "error");
+        show("Perfil", "Completá el nombre y el nombre de usuario.", "error");
         return;
     }
 
     if (file && file.size > PESO_MAXIMO_AVATAR) {
-        aviso.mostrar("La imagen es muy pesada (máximo 1,5 MB).", "error");
+        show("Perfil", "La imagen es muy pesada (máximo 1,5 MB).", "error");
         return;
     }
 
@@ -132,18 +131,18 @@ formEditarPerfil.addEventListener("submit", (event) => {
         renderPerfil(usuario);
         cargarPublicaciones();
         bootstrap.Modal.getInstance(modalEditarPerfil)?.hide();
-        aviso.mostrar("Perfil actualizado correctamente.");
+        show("Perfil", "Perfil actualizado correctamente.", "success");
     });
 });
 
 document.getElementById("cerrarSesion").addEventListener("click", logout);
 
 if (!localStorage.getItem("token")) {
-    window.location.href = "loguear.html";
+    window.location.href = "login.html";
 } else {
     getProfile((usuario) => {
         if (usuarioPedido && usuarioPedido.toLowerCase() !== usuario.userName.toLowerCase()) {
-            perfilInfo.innerHTML = '<p>No se puede consultar este perfil. <a href="perfil.html">Volver a mi perfil</a></p>';
+            perfilInfo.innerHTML = '<p>No se puede consultar este perfil. <a href="profile.html">Volver a mi perfil</a></p>';
             return;
         }
 

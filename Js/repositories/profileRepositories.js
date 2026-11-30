@@ -1,13 +1,6 @@
 /* Copyright (c) 2026 David-irusta
    This code is licensed under the MIT License (see LICENSE file for details) */
 
-function getProfile(callback) {
-    pedido("user/profile", "GET", null, (payload) => {
-        saveCurrentUser(payload);
-        callback(new User(payload));
-    });
-}
-
 function updateProfile(request, callback) {
     const formData = new FormData();
     formData.append("name", request.name);
@@ -22,7 +15,8 @@ function updateProfile(request, callback) {
     }
 
     pedido("user/profile", "PUT", formData, (payload) => {
-        saveCurrentUser(payload);
-        callback(new User(payload));
+        const user = new User(payload);
+        saveCurrentUser(user);
+        callback(user);
     });
 }

@@ -24,9 +24,9 @@
     <nav class="nav-profile">
         <ul>
                 <li><a href="../index.html"><i class="bi bi-house"></i> Home</a></li>
-                <li><a href="busqueda.html"><i class="bi bi-search"></i> Búsqueda</a></li>
-                <li><a href="condiciones-de-uso.html?urlCallback=perfil.html"><i class="bi bi-file-text"></i> Condiciones de uso</a></li>
-                <li><a id="cerrarSesion" href="loguear.html"><i class="bi bi-box-arrow-left"></i> Cerrar Sesión</a></li>
+                <li><a href="search.html"><i class="bi bi-search"></i> Búsqueda</a></li>
+                <li><a href="terms-of-use.html?urlCallback=profile.html"><i class="bi bi-file-text"></i> Condiciones de uso</a></li>
+                <li><a id="cerrarSesion" href="login.html"><i class="bi bi-box-arrow-left"></i> Cerrar Sesión</a></li>
                 <li><button id="darkMode">Darkmode</button></li>
         </ul>
     </nav>
@@ -64,12 +64,9 @@
 
         <section class="post">
             <h2>Comunidad</h2>
-            <a class="link-volver" href="busqueda.html">Buscar usuarios</a>
+            <a class="link-volver" href="search.html">Buscar usuarios</a>
         </section>
     </main>
-
-    <div id="avisoPerfil" class="profile-toast" role="status" aria-live="polite"></div>
-
 
     <div class="modal fade" id="modalSeguidores" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -147,12 +144,11 @@
     <script src="../Js/messages.js"></script>
     <script src="../Js/repositories/pedidoRepositories.js"></script>
     <script src="../Js/repositories/userRepositories.js"></script>
-    <script src="../Js/repositories/perfilRepositories.js"></script>
+    <script src="../Js/repositories/profileRepositories.js"></script>
     <script src="../Js/repositories/followRepositories.js"></script>
     <script src="../Js/repositories/postRepositories.js"></script>
     <script src="../Js/classes/user.js"></script>
     <script src="../Js/classes/post.js"></script>
-    <script src="../Js/classes/toast.js"></script>
-    <script src="../Js/perfilPresentation.js"></script>
+    <script src="../Js/profilePresentation.js"></script>
 </body>
 </html>

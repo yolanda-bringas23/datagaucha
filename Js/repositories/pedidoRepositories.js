@@ -4,6 +4,14 @@
 const BASE_URL = "http://localhost:5033/api/";
 const BACKEND_HOST = "http://localhost:5033/";
 
+function mostrarErrorPedido(titulo, mensaje, tipo = "error") {
+    if (typeof show === "function") {
+        show(titulo, mensaje, tipo);
+    } else {
+        console.error(`${titulo}: ${mensaje}`);
+    }
+}
+
 function pedido(ruta, metodo, body, callback) {
     const token = localStorage.getItem("token");
 
@@ -14,6 +22,7 @@ function pedido(ruta, metodo, body, callback) {
         }
     };
 
+    // Si es FormData, dejamos que fetch establezca Content-Type.
     if (body instanceof FormData) {
         opciones.body = body;
     } else if (body) {
@@ -26,23 +35,29 @@ function pedido(ruta, metodo, body, callback) {
             const texto = await res.text();
 
             if (!texto) {
-                throw new Error("El servidor devolvió una respuesta vacía. (Código " + res.status + ")");
+                throw new Error(
+                    "El servidor devolvió una respuesta vacía. (Código " + res.status + ")"
+                );
             }
 
             let json;
+
             try {
                 json = JSON.parse(texto);
-            } catch (e) {
-                throw new Error("El servidor no devolvió un JSON válido. (Código " + res.status + ")");
+            } catch (error) {
+                throw new Error(
+                    "El servidor no devolvió un JSON válido. (Código " + res.status + ")"
+                );
             }
 
-            if (json.success) {
-                callback(json.payload);
-            } else {
+            if (!res.ok || !json.success) {
                 show("Error", json.message || "Error desconocido", "error");
+                return;
             }
+
+            callback(json.payload);
         })
         .catch((err) => {
-            show("Error de red", err.message, "error");
+            mostrarErrorPedido("Error de red", err.message, "error");
         });
 }

@@ -3011,3 +3011,29 @@ body.light #searchResults .search-card .btn-more-options {
         padding: 0.7rem 1.5rem;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   FOOTER DE CRÉDITOS (reemplaza el style inline de search.html)
+   ══════════════════════════════════════════════════════════════ */
+
+.footer-credits {
+    text-align: center;
+    margin-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MENÚ DE BAN: se abre hacia la izquierda del botón de 3 puntos
+   (search-cards y publication-cards del home)
+   ══════════════════════════════════════════════════════════════ */
+
+#searchResults .search-card .post-options,
+#listaPublicaciones .publication-card .post-options {
+    position: relative;
+}
+
+#searchResults .search-card .post-options .dropdown-menu,
+#listaPublicaciones .publication-card .post-options .dropdown-menu {
+    left: auto;
+    right: 0;
+}
