@@ -2,7 +2,7 @@
    This code is licensed under the MIT License (see LICENSE file for details) */
 
 function login(request, callback) {
-    pedido("user/login", "POST", request, (payload) => {
+    request("user/login", "POST", request, (payload) => {
         const response = new LoginResponse(payload);
         localStorage.setItem("token", response.token);
         saveCurrentUser(response);
@@ -22,22 +22,20 @@ function register(request, callback){
         formData.append("file", request.file)
     }
 
-    pedido("user", "POST", formData, (payload) => {
-        const response = new createUserResponse(payload)
+    request("user", "POST", formData, (payload) => {
+        const response = new CreateUserResponse(payload)
         callback(response)
     })
 }
 
-
 function getUsers({ currentPage, pageSize, search }, callback) {
     const params = new URLSearchParams({ currentPage, pageSize });
     
-    // Si hay una búsqueda real, la agregamos. Si está vacía, NO la mandamos.
     if (search && search.trim() !== "") {
         params.append("search", search.trim());
     }
 
-    pedido(`user?${params.toString()}`, "GET", null, (payload) => {
+    request(`user?${params.toString()}`, "GET", null, (payload) => {
         callback((payload ?? []).map((u) => new User(u)));
     });
 }
@@ -56,16 +54,6 @@ function saveCurrentUser(user) {
 function getCurrentUser() {
     const saved = localStorage.getItem("user");
     return saved ? JSON.parse(saved) : null;
-}
-
-function getProfile(callback) {
-    pedido("user/profile", "GET", null, (payload) => {
-        const user = new User(payload);
-
-        saveCurrentUser(user);
-
-        callback(user);
-    });
 }
 
 function logout() {
