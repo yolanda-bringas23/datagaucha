@@ -3,6 +3,7 @@
 
 const perfilAvatar = document.getElementById("perfilAvatar");
 const perfilInfo = document.getElementById("perfilInfo");
+const seccionPublicaciones = document.getElementById("seccionPublicaciones");
 const perfilPublicaciones = document.getElementById("perfilPublicaciones");
 const btnEditarPerfil = document.getElementById("btnEditarPerfil");
 
@@ -23,6 +24,7 @@ const parametros = new URLSearchParams(window.location.search);
 const usuarioPedido = parametros.get("usuario");
 
 let perfil;
+let esMiPerfil = false;
 let seguidores = [];
 let seguidos = [];
 
@@ -31,7 +33,18 @@ function renderPerfil(usuario) {
     perfilAvatar.src = User.getFullImageUrl(usuario.avatar) || "../img/avatar.jpg";
     perfilAvatar.alt = `Foto de perfil de ${usuario.fullName}`;
     perfilInfo.innerHTML = usuario.getProfileHtml();
-    btnEditarPerfil.hidden = false;
+    btnEditarPerfil.hidden = !esMiPerfil;
+    seccionPublicaciones.hidden = !esMiPerfil;
+}
+
+function mostrarPerfil(usuario) {
+    renderPerfil(usuario);
+
+    if (esMiPerfil) {
+        cargarPublicaciones();
+    }
+
+    cargarSeguidores();
 }
 
 function cargarPublicaciones() {
@@ -47,9 +60,13 @@ function cargarPublicaciones() {
 function renderSeguidores() {
     btnSeguidores.innerText = `${seguidores.length} Seguidores`;
     btnSeguidos.innerText = `${seguidos.length} Siguiendo`;
+    const sinSeguidores = esMiPerfil ? "Todavía no tenés seguidores." : "Todavía no tiene seguidores.";
+    const sinSeguidos = esMiPerfil ? "Todavía no seguís a nadie." : "Todavía no sigue a nadie.";
 
     listaSeguidores.innerHTML = seguidores.length
         ? seguidores.map(usuario => {
+            if (!esMiPerfil) return usuario.getProfileRowHtml();
+
             const loSigo = seguidos.some(seguido => seguido.id === usuario.id);
             return usuario.getProfileRowHtml({
                 label: loSigo ? "Siguiendo" : "Seguir",
@@ -57,15 +74,15 @@ function renderSeguidores() {
                 isFollowing: loSigo
             });
         }).join("")
-        : '<p class="profile-empty">Todavía no tenés seguidores.</p>';
+        : `<p class="profile-empty">${sinSeguidores}</p>`;
 
     listaSeguidos.innerHTML = seguidos.length
-        ? seguidos.map(usuario => usuario.getProfileRowHtml({
+        ? seguidos.map(usuario => usuario.getProfileRowHtml(esMiPerfil ? {
             label: "Dejar de seguir",
             type: "toggle",
             isFollowing: true
-        })).join("")
-        : '<p class="profile-empty">Todavía no seguís a nadie.</p>';
+        } : null)).join("")
+        : `<p class="profile-empty">${sinSeguidos}</p>`;
 }
 
 function cargarSeguidores() {
@@ -84,7 +101,7 @@ function cargarSeguidores() {
 
 document.addEventListener("click", (event) => {
     const boton = event.target.closest("[data-user-id][data-action='toggle']");
-    if (!boton) return;
+    if (!boton || !esMiPerfil) return;
 
     const id = Number(boton.dataset.userId);
     const loSigo = seguidos.some(usuario => usuario.id === id);
@@ -102,6 +119,8 @@ document.addEventListener("click", (event) => {
 });
 
 modalEditarPerfil.addEventListener("show.bs.modal", () => {
+    if (!perfil || !esMiPerfil) return;
+
     inputNombre.value = perfil.fullName;
     inputUsuario.value = perfil.userName;
     inputPassword.value = "";
@@ -110,7 +129,7 @@ modalEditarPerfil.addEventListener("show.bs.modal", () => {
 
 formEditarPerfil.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!perfil) return;
+    if (!perfil || !esMiPerfil) return;
 
     const name = inputNombre.value.trim();
     const userName = inputUsuario.value.trim().replace(/^@/, "");
@@ -141,13 +160,12 @@ if (!localStorage.getItem("token")) {
     window.location.href = "login.html";
 } else {
     getProfile((usuario) => {
-        if (usuarioPedido && usuarioPedido.toLowerCase() !== usuario.userName.toLowerCase()) {
-            perfilInfo.innerHTML = '<p>No se puede consultar este perfil. <a href="profile.html">Volver a mi perfil</a></p>';
+        esMiPerfil = !usuarioPedido || usuarioPedido.toLowerCase() === usuario.userName.toLowerCase();
+        if (esMiPerfil) {
+            mostrarPerfil(usuario);
             return;
         }
 
-        renderPerfil(usuario);
-        cargarPublicaciones();
-        cargarSeguidores();
+        getPublicProfile(usuarioPedido, mostrarPerfil);
     });
 }

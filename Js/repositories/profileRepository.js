@@ -9,6 +9,13 @@ function getProfile(callback) {
     });
 }
 
+function getPublicProfile(userName, callback) {
+    const params = new URLSearchParams({ userName });
+    request(`user/public-profile?${params.toString()}`, "GET", null, (payload) => {
+        callback(new User(payload));
+    });
+}
+
 function updateProfile(requestData, callback) {
     const formData = new FormData();
     formData.append("name", requestData.name);

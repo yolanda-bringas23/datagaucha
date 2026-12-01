@@ -132,7 +132,7 @@ class User {
                     data-action="${action.type}"
                     data-user-id="${this.id}"
                 >${User.escape(action.label)}</button>`
-            : `<span class="user-row-badge">You</span>`;
+            : "";
 
         return `
             <div class="user-row" data-user-id="${this.id}">
