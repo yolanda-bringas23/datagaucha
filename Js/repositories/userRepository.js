@@ -1,8 +1,8 @@
 /* Copyright (c) 2026 David-irusta
    This code is licensed under the MIT License (see LICENSE file for details) */
 
-function login(request, callback) {
-    request("user/login", "POST", request, (payload) => {
+function login(userData, callback) {
+    request("user/login", "POST", userData, (payload) => {
         const response = new LoginResponse(payload);
         localStorage.setItem("token", response.token);
         saveCurrentUser(response);
@@ -10,16 +10,16 @@ function login(request, callback) {
     });
 }
 
-function register(request, callback){
+function register(userData, callback){
     const formData = new FormData();
 
-    formData.append("name", request.name)
-    formData.append("userName", request.userName)
-    formData.append("password", request.password)
-    formData.append("dateBirth", request.dateBirth)
+    formData.append("name", userData.name)
+    formData.append("userName", userData.userName)
+    formData.append("password", userData.password)
+    formData.append("dateBirth", userData.dateBirth)
 
-    if(request.file){
-        formData.append("file", request.file)
+    if(userData.file){
+        formData.append("file", userData.file)
     }
 
     request("user", "POST", formData, (payload) => {
