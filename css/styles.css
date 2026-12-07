@@ -187,7 +187,7 @@ p{
     }
 }
 
-/* Aqui empieza el html de Registro*/
+¿
 
 .page-title{
     text-align: start;
@@ -245,7 +245,7 @@ p{
     flex: 1;
 }
 
-/*media para registro pc*/
+
 
 @media (max-width: 768px){
     .page-title {
@@ -301,7 +301,7 @@ p{
     }
 }
 
-/* html de perfil */
+
 
 .profile-page {
     min-height: 100vh;
@@ -801,7 +801,7 @@ header #darkMode {
     color: white;
 }
 
-/* busqueda y comentarios */
+
 
 .search-page,
 .comments-page {
@@ -1160,7 +1160,7 @@ header #darkMode {
     }
 }
 
-/* busqueda */
+
 
 .simple-nav {
     display: flex;
@@ -1297,7 +1297,7 @@ header #darkMode {
     font-size: 1.2rem;
 }
 
-/* media busqueda */
+
 
 @media (max-width: 768px) {
     .simple-nav {
@@ -1339,9 +1339,7 @@ header #darkMode {
     }
 }
 
-/* comentarios.html */
 
-/* comentarios.html - Fix para que no rompa el home ni búsqueda */
 
 .comments-page { min-height: 100vh; background-color: #eef0f2; }
 .comments-page > nav { display: flex; align-items: center; gap: 2rem; padding: 1rem 2rem; background-color: #50849D; color: #ffffff; }
@@ -1532,7 +1530,7 @@ header #darkMode {
     width: 100%;
 }
 
-/* ── #section: base (home/busqueda) ── */
+
 
 #section {
     grid-area: section;
@@ -1562,7 +1560,7 @@ header #darkMode {
     justify-content: center;
 }
 
-/* ── .publication-card: base (home) — ocupa toda la section ── */
+
 
 .publication-card {
     flex: none;
@@ -1597,7 +1595,7 @@ header #darkMode {
     transform: translateY(-2px);
 }
 
-/* ── .image-publication: base (home) — crece para llenar la card ── */
+
 
 .image-publication {
     width: 100%;
@@ -1612,7 +1610,7 @@ header #darkMode {
     transform: scale(1.005);
 }
 
-/* ── comments.html: estilos propios (no pisan home) ── */
+
 
 .comment-write {
     width: 100%;
@@ -1683,7 +1681,7 @@ header #darkMode {
     padding-left: 2.3rem;
 }
 
-/* ── botones de acción ── */
+
 
 .btn-like {
     color: #ff0000;
@@ -2048,7 +2046,7 @@ body::-webkit-scrollbar-thumb {
     }
 }
 
-/* ── estilos para tarjetas de busqueda (Busqueda.html) ── */
+
 
 .search-title {
     margin-bottom: 1.5rem;
@@ -2060,7 +2058,7 @@ body::-webkit-scrollbar-thumb {
     color: #ADACA9;
 }
 
-/* ── copyright dentro del nav ── */
+
 
 #nav .p-index {
     margin-top: auto;
@@ -2069,7 +2067,7 @@ body::-webkit-scrollbar-thumb {
     color: #ffffff;
 }
 
-/* ── centrado del boton de menu y la lista en Busqueda.html ── */
+
 
 #nav .btn-menu {
     align-self: center;
@@ -2081,7 +2079,7 @@ body::-webkit-scrollbar-thumb {
     justify-content: center;
 }
 
-/* ── scrollbar para #section ── */
+
 
 #section::-webkit-scrollbar {
     width: var(--sb-size);
@@ -2103,7 +2101,7 @@ body::-webkit-scrollbar-thumb {
     }
 }
 
-/* ── mobile first: grid en columna ── */
+
 
 .grid {
     grid-template-areas:
@@ -2153,7 +2151,7 @@ body::-webkit-scrollbar-thumb {
     overflow: auto;
 }
 
-/* ── media para pc ── */
+
 
 @media (min-width: 769px) {
     .grid {
@@ -2189,7 +2187,6 @@ body::-webkit-scrollbar-thumb {
     }
 }
 
-/* ── comments.html: overrides para section y publication-card ── */
 
 body:has(.comment-write) #section {
     overflow-y: auto;
@@ -2206,7 +2203,7 @@ body:has(.comment-write) .image-publication {
     flex: unset;
     max-height: 50rem;
 }
-/* ── comments.html: overrides para section y publication-card ── */
+
 
 body:has(.comment-write) #section {
     overflow-y: auto;
@@ -2225,15 +2222,7 @@ body:has(.comment-write) .image-publication {
     width: 100%;
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   AGREGADO: home (index.html) con varias .publication-card seguidas.
-   La base de arriba está pensada para UNA sola card que ocupa toda
-   la #section (flex:1). Con varias, eso las achica y desordena todo.
-   Esto solo se activa cuando #section tiene más de una publication-card
-   como hermanas, así que no pisa ninguna otra página (perfil, comments,
-   detalle de una sola publicación, etc.) que sigue usando las reglas
-   de arriba tal cual.
-   ══════════════════════════════════════════════════════════════════ */
+
 
 #section:has(.publication-card ~ .publication-card) {
     overflow-y: auto;
@@ -2260,11 +2249,7 @@ body:has(.comment-write) .image-publication {
     border-radius: 0.2rem;
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   AGREGADO: dentro de .publication-card, todo el texto en blanco
-   (p, h1, h2, h3, h4, span, etc.), porque el fondo de la card es
-   negro. El resto del sitio (p en negro, etc.) queda igual.
-   ══════════════════════════════════════════════════════════════════ */
+
 
 .publication-card,
 .publication-card p,
@@ -2292,9 +2277,7 @@ body:has(.comment-write) .image-publication {
     transform: scale(1.1);
 }
 
-/*Estilo oscuro de el modal de bootstrap 5*/
 
-/*Index*/
 .light #modal{
     background-color: #2f3e56;
     color: #000000
@@ -2308,7 +2291,7 @@ body:has(.comment-write) .image-publication {
     background-color: #000000;
 }
 
-/*Perfil*/
+
 
 .light .modal-content{
     background-color: #2f3e56;
@@ -2333,11 +2316,7 @@ body:has(.comment-write) .image-publication {
 
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   NUEVOS ESTILOS: Menú de Ban (Index) y Botón Follow (Búsqueda)
-   ══════════════════════════════════════════════════════════════════ */
 
-/* 1. Dropdown (Menú de 3 puntos para Banear) */
 .dropdown-menu {
     background-color: #2f3e56;
     border: 1px solid #444;
@@ -2369,7 +2348,7 @@ body.light .dropdown-item:hover {
     color: #000;
 }
 
-/* 2. Botón Follow (Búsqueda) */
+
 
 @media (max-width: 576px) {
     .user-row,
@@ -2388,18 +2367,14 @@ body.light .dropdown-item:hover {
         align-items: stretch;
     }
 }
-/* =======================================================
-   FIX: COMPORTAMIENTO DE TARJETAS Y TEXTOS LARGOS
-   ======================================================= */
 
-/* 1. Evitar que la sección principal se desborde horizontalmente */
 #section {
     width: 100%;
     box-sizing: border-box;
-    overflow-x: hidden; /* Corta cualquier cosa que se salga a los costados */
+    overflow-x: hidden; 
 }
 
-/* 2. Ajustar el contenedor de la lista */
+
 #listaPublicaciones {
     width: 100%;
     display: flex;
@@ -2407,33 +2382,31 @@ body.light .dropdown-item:hover {
     align-items: center;
 }
 
-/* 3. Hacer que la tarjeta mantenga un tamaño decente y no se rompa */
+
 #section .publication-card {
-    align-items: stretch; /* En lugar de center, que ocupe todo el ancho */
-    min-height: 12rem; /* Altura mínima para que no se vea "chiquito" */
-    word-break: break-word; /* Fuerza a cortar palabras larguísimas */
+    align-items: stretch; 
+    min-height: 12rem; 
+    word-break: break-word; 
     overflow-wrap: break-word;
     box-sizing: border-box;
 }
 
-/* 4. Controlar los textos (título y descripción) para que bajen de línea */
 #section .publication-card h2,
 #section .publication-card p.p-index {
     width: 100%;
     word-break: break-word;
     overflow-wrap: break-word;
-    white-space: pre-wrap; /* Respeta los saltos de línea (Enter) que puso el usuario */
-    text-align: center; /* O 'left' si preferís que esté alineado a la izquierda */
+    white-space: pre-wrap; 
+    text-align: center; 
     margin-bottom: 0.5rem;
 }
 
-/* 5. Evitar que las imágenes se salgan de la tarjeta */
 #section .publication-card img.image-publication {
     max-width: 100%;
     height: auto;
     object-fit: cover;
 }
-/* FIX: Centrar los botones de Like/Comentario/Dislike dentro de la tarjeta */
+
 #section .publication-card .btn-group-actions {
     width: 100%;
     justify-content: center;
@@ -2441,9 +2414,7 @@ body.light .dropdown-item:hover {
     margin-bottom: 0.5rem;
 }
 
-/* (Bloque search-card eliminado de acá — movido al final del archivo) */
 
-/* Arregla que el nombre de usuario en el Home se parta verticalmente */
 .publication-card .btn-user {
     white-space: nowrap;
 }
@@ -2451,11 +2422,7 @@ body.light .dropdown-item:hover {
     white-space: nowrap;
     writing-mode: horizontal-tb;
 }
-/* =========================================================
-   RESTAURACIÓN DEL DISEÑO CLÁSICO DEL HOME (POSTS)
-   ========================================================= */
 
-/* 1. Forzar a la tarjeta a ser vertical y ocupar su espacio */
 #listaPublicaciones .publication-card {
     display: flex;
     flex-direction: column;
@@ -2471,7 +2438,7 @@ body.light #listaPublicaciones .publication-card {
     background-color: #2f3e56;
 }
 
-/* 2. La cabecera (Avatar + Nombre y Puntitos) */
+
 #listaPublicaciones .publication-card .card-header {
     display: flex;
     justify-content: space-between;
@@ -2482,7 +2449,7 @@ body.light #listaPublicaciones .publication-card {
     border-bottom: 1px solid #d1d5db;
 }
 
-/* 3. El enlace del usuario */
+
 #listaPublicaciones .publication-card .btn-user {
     display: flex;
     align-items: center;
@@ -2493,14 +2460,14 @@ body.light #listaPublicaciones .publication-card {
     padding: 0;
 }
 
-/* 4. Evitar que el nombre se corte letra por letra */
+
 #listaPublicaciones .publication-card .user-name {
     font-size: 1.2rem;
     font-weight: bold;
-    white-space: nowrap; /* ESTO ES LO QUE ARREGLA EL TEXTO VERTICAL */
+    white-space: nowrap; 
 }
 
-/* 5. Título y Texto centrados */
+
 #listaPublicaciones .publication-card h2 {
     font-size: 2rem;
     color: #ffffff;
@@ -2516,7 +2483,7 @@ body.light #listaPublicaciones .publication-card {
     word-break: break-word;
 }
 
-/* 6. La imagen de la publicación */
+
 #listaPublicaciones .publication-card .image-publication {
     width: 100%;
     max-height: 50rem;
@@ -2525,7 +2492,7 @@ body.light #listaPublicaciones .publication-card {
     margin-bottom: 1rem;
 }
 
-/* 7. Los botones (Like, Comentario, Dislike) centrados abajo */
+
 #listaPublicaciones .publication-card .btn-group-actions {
     display: flex;
     justify-content: center;
@@ -2545,7 +2512,6 @@ body.light #listaPublicaciones .publication-card {
     align-items: center;
 }
 
-EGLO DE LA TARJETA DEL HOME */
 #listaPublicaciones .publication-card {
     display: flex;
     flex-direction: column;
@@ -2567,12 +2533,11 @@ EGLO DE LA TARJETA DEL HOME */
     border-bottom: 1px solid #d1d5db;
 }
 
-/* ESTO ES LO QUE EVITA QUE EL NOMBRE SE VUELVA VERTICAL */
 #listaPublicaciones .publication-card .btn-user {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    white-space: nowrap; /* Mantiene el texto en horizontal */
+    white-space: nowrap; 
 }
 
 #listaPublicaciones .publication-card .user-name {
@@ -2612,16 +2577,10 @@ EGLO DE LA TARJETA DEL HOME */
     width: 100%;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   FIX FINAL: HOME (index.html) — agregado al final del archivo
-   ══════════════════════════════════════════════════════════════ */
-
-/* 1. Ocultar de verdad los <article hidden> */
 .publication-card[hidden] {
     display: none;
 }
 
-/* 2. Card del home: fondo visible + marco para la imagen */
 #listaPublicaciones .publication-card {
     background-color: #50849D;
     display: flex;
@@ -2638,7 +2597,6 @@ body.light #listaPublicaciones .publication-card {
     background-color: #2f3e56;
 }
 
-/* 3. Imagen: separada del texto, sin tocar bordes */
 #listaPublicaciones .publication-card .image-publication {
     display: block;
     width: 100%;
@@ -2648,7 +2606,6 @@ body.light #listaPublicaciones .publication-card {
     margin: 0.5rem 0 0.75rem 0;
 }
 
-/* 4. Header: usuario a la izquierda, puntitos a la derecha */
 #listaPublicaciones .publication-card .card-header {
     display: flex;
     justify-content: space-between;
@@ -2676,7 +2633,6 @@ body.light #listaPublicaciones .publication-card {
     white-space: nowrap;
 }
 
-/* 5. Textos centrados y blancos */
 #listaPublicaciones .publication-card h2,
 #listaPublicaciones .publication-card .p-index {
     color: #ffffff;
@@ -2686,7 +2642,6 @@ body.light #listaPublicaciones .publication-card {
     white-space: pre-wrap;
 }
 
-/* 6. Botones de acción centrados */
 #listaPublicaciones .publication-card .btn-group-actions {
     display: flex;
     justify-content: center;
@@ -2696,7 +2651,6 @@ body.light #listaPublicaciones .publication-card {
     margin-top: 0.5rem;
 }
 
-/* 7. Dropdown: se ve solo cuando tiene .show, y flota por encima de todo */
 #listaPublicaciones .dropdown-menu {
     position: absolute;
     z-index: 2000;
@@ -2731,12 +2685,7 @@ body.light #listaPublicaciones .publication-card {
 #listaPublicaciones .dropdown-item:hover {
     background-color: rgba(255,255,255,0.1);
 }
-/* ══════════════════════════════════════════════════════════════
-   AJUSTES FINALES: Header, botón, nombre y buscador.
-   Usamos selectores más específicos para ganar sin !important.
-   ══════════════════════════════════════════════════════════════ */
 
-/* 1. Header de la tarjeta: mismo color que la card, sin fondo oscuro */
 body #listaPublicaciones .publication-card .card-header {
     background-color: #50849D;
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
@@ -2759,7 +2708,6 @@ body #listaPublicaciones .publication-card .btn-more-options:hover {
     color: #ffffff;
 }
 
-/* 3. Botón "Crear Publicación": mismo color de fondo que la card */
 body #buttonModal.btn-crear {
     background-color: #50849D;
     color: #ffffff;
@@ -2780,7 +2728,6 @@ body #buttonModal.btn-crear:hover {
     transform: scale(1.05);
 }
 
-/* 4. Nombre de usuario: SIN subrayado y con fondo transparente */
 body #listaPublicaciones .publication-card .btn-user {
     text-decoration: none;
     background-color: transparent;
@@ -2800,7 +2747,6 @@ body #listaPublicaciones .publication-card .btn-user .user-name {
     white-space: nowrap;
 }
 
-/* 5. Buscador centrado vertical y horizontalmente en el header */
 body #header .search-form {
     position: absolute;
     left: 50%;
@@ -2810,14 +2756,9 @@ body #header .search-form {
     margin: 0;
 }
 
-/* Opcional: ocultar el texto al lado del icono de perfil en el header (si querés) */
 body #header .btn-profile .text-profile {
     display: none;
 }
-
-/* ══════════════════════════════════════════════════════════════════
-   SEARCH CARD (busqueda.html) — Completo y Corregido
-   ══════════════════════════════════════════════════════════════════ */
 
 #searchResults .search-card {
     background-color: #50849D;
@@ -3012,20 +2953,12 @@ body.light #searchResults .search-card .btn-more-options {
     }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   FOOTER DE CRÉDITOS (reemplaza el style inline de search.html)
-   ══════════════════════════════════════════════════════════════ */
 
 .footer-credits {
     text-align: center;
     margin-top: 2rem;
     padding-bottom: 2rem;
 }
-
-/* ══════════════════════════════════════════════════════════════
-   MENÚ DE BAN: se abre hacia la izquierda del botón de 3 puntos
-   (search-cards y publication-cards del home)
-   ══════════════════════════════════════════════════════════════ */
 
 #searchResults .search-card .post-options,
 #listaPublicaciones .publication-card .post-options {
