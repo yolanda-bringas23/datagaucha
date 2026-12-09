@@ -392,6 +392,7 @@ p{
 }
 
 .light .post {
+    justify-content: center;
     background-color: #2f3e56;
     padding: 1.5rem;
     margin-top: 1.5rem;
@@ -482,17 +483,22 @@ p{
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    left: 1000px;
 }
 
 .profile-post div {
-    background-color: #eef0f2;
+    background-color: #50849D;
     padding: 1.2rem;
     font-weight: bold;
 }
 
 .light .profile-post div{
-    background-color: #0b0f1a;
+    background-color: #2f3e56;
     color: #ADACA9;
+}
+
+.reaction{
+    align-items: center;
 }
 
 .light #darkMode li{
@@ -593,7 +599,9 @@ p{
     }
 
     .profile-post {
-        flex-direction: row;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
     }
 
     .profile-post div {
@@ -1565,7 +1573,6 @@ header #darkMode {
 /* ── .publication-card: base (home) — ocupa toda la section ── */
 
 .publication-card {
-    flex: none;
     background-color: #50849D;
     border-radius: 0.25rem;
     padding: 1.5rem;
@@ -1573,7 +1580,7 @@ header #darkMode {
     flex-direction: column;
     gap: 0.38rem;
     align-items: center;
-    width: 65%;
+    width: 100%;
     min-height: auto;
     height: auto;
     transition: box-shadow 0.3s ease, transform 0.3s ease;
@@ -1582,12 +1589,13 @@ header #darkMode {
 
 .light .publication-card{
     background-color: #2f3e56;
-    border-color: #0d6efd;
+    border-color: #000000;
 }
 
 .publication-card button{
     color: #000000;
-    display: flex;
+    display: none;
+    justify-content: center;
     align-items: center;
     gap: 0.5rem;
 }
@@ -1600,10 +1608,11 @@ header #darkMode {
 /* ── .image-publication: base (home) — crece para llenar la card ── */
 
 .image-publication {
-    width: 100%;
+    width: 50%;
     min-height: 10rem;
-    flex: 1;
+    flex: none;
     object-fit: cover;
+    display: cover;
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
@@ -1615,7 +1624,7 @@ header #darkMode {
 /* ── comments.html: estilos propios (no pisan home) ── */
 
 .comment-write {
-    width: 100%;
+    width: 50%;
     display: flex;
     flex-direction: row;
     gap: 0.5rem;
@@ -1740,11 +1749,11 @@ header #darkMode {
     background-color: #00000000;
     border: none;
     padding: 0.6rem;
-    min-width: 3.8rem;
+    min-width: 9.8rem;
     min-height: 3.8rem;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     cursor: pointer;
     transition: transform 0.3s ease;
 }
@@ -2024,7 +2033,7 @@ body {
 
 body.light{
     --sb-track-color: #0b0f1a;
-    --sb-thumb-color: #2f3e56;
+    --sb-thumb-color: #000000;
     --sb-size: 1rem;
 }
 
@@ -2530,7 +2539,7 @@ body.light #listaPublicaciones .publication-card {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1.5rem;
+    gap: 10.5rem;
     width: 100%;
 }
 
@@ -2608,7 +2617,7 @@ EGLO DE LA TARJETA DEL HOME */
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1.5rem;
+    gap: 10.5rem;
     width: 100%;
 }
 
@@ -3029,7 +3038,7 @@ body.light #searchResults .search-card .btn-more-options {
 
 #searchResults .search-card .post-options,
 #listaPublicaciones .publication-card .post-options {
-    position: relative;
+    position: column;
 }
 
 #searchResults .search-card .post-options .dropdown-menu,
