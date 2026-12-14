@@ -1,4 +1,4 @@
-/* Copyright (c) 2026 David-irusta
+/* Copyright (c) 2026 DohCode
    This code is licensed under the MIT License (see LICENSE file for details) */
 
 const loginForm = document.getElementById("login-form")
@@ -17,12 +17,22 @@ loginForm.addEventListener("submit", async (eventInformation) =>{
 
 
     if(data.userName === ""){
-        alert("Ingresá tu usuario o correo")
+        Swal.fire({
+            icon: "warning",
+            title: "Campo obligatorio",
+            text: "Ingresa tu nombre de usuario",
+            confirmButtonColor: "#50849D"
+        })
         return
     }
 
     if(data.password === ""){
-        alert("Ingresá tu contraseña")
+        Swal.fire({
+            icon: "warning",
+            title: "Campo obligatorio",
+            text: "Ingresa tu clave por favor",
+            confirmButtonColor: "#50849D"
+        })
         return
     }
 
@@ -43,7 +53,24 @@ loginForm.addEventListener("submit", async (eventInformation) =>{
         console.log("Usuario guardado:", localStorage.getItem("user"));
 
         if(!response.ok || !result.success){
-            alert(result.message || "Usuario o clave incorrectos")
+            const message = result.message || "Usuario o clave incorrectos"
+            
+            if(message.toLowerCase().includes("banead")){
+                Swal.fire({
+                    icon: "error",
+                    title: "Cuenta baneada",
+                    text: message,
+                    confirmButtonText: "Entendido",
+                    confirmButtonColor: "#50849D"
+                })
+            } else {
+                Swal.fire({
+                    icon: "warning",
+                    title: "Datos incorrectos",
+                    text: "Nombre de usuario o clave incorrecto. Intente nuevamente",
+                    confirmButtonColor: "#50849D"
+                })
+            }
             return
         }
 
