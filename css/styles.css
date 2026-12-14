@@ -2898,7 +2898,6 @@ body.light #searchResults .search-card {
     cursor: pointer;
     border-radius: 50%;
     transition: background-color 0.2s;
-    display: flex;
     align-items: center;
     justify-content: center;
 }
@@ -2979,4 +2978,12 @@ body.light #searchResults .search-card .btn-more-options {
 #listaPublicaciones .publication-card .post-options .dropdown-menu {
     left: auto;
     right: 0;
+}
+
+.btn-more-options {
+    display: none;
+}
+
+.dropdown.post-options .btn-more-options {
+    display: none;
 }
