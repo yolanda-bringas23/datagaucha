@@ -284,3 +284,7 @@ function handleBan(btn) {
         });
     });
 }
+
+document.querySelector("#nav a[href$='login.html']")?.addEventListener("click", () => {
+    localStorage.removeItem("token");
+});

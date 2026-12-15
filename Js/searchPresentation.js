@@ -157,3 +157,7 @@ searchForm?.addEventListener("submit", (event) => {
         window.location.href = `search.html?search=${encodeURIComponent(q)}`;
     }
 });
+
+document.querySelector("#nav a[href$='login.html']")?.addEventListener("click", () => {
+    localStorage.removeItem("token");
+});
